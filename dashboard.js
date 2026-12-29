@@ -54,7 +54,7 @@ $('body').onclick=e=>{const id=e.target.closest('button')?.dataset.id,r=rows.fin
  $('fields').innerHTML=details.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('');$('detail').showModal()};
 $('detail').querySelector('button').onclick=()=>$('detail').close();
 function stamp(){const dt=new Date(asof);$('asof').textContent=(Date.now()-dt>45*60000?'Last available report · ':'Report updated · ')+dt.toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' Doha'}
-async function refresh(){try{const res=await fetch('latest.json',{cache:'no-store',headers:etag?{'If-None-Match':etag}:{}});
+async function refresh(){try{const res=await fetch(SLA_FEED+'/api/latest',{cache:'no-store',headers:etag?{'If-None-Match':etag}:{}});
  if(res.status===304){stamp();return}if(!res.ok)throw Error();
  const d=await res.json();rows=d.rows;asof=d.asof;etag=res.headers.get('etag');summary();register();stamp();
  }catch{$('asof').textContent=asof?'Refresh unavailable · showing report from '+asof:'Report unavailable'}}

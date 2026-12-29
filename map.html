@@ -8,7 +8,7 @@ nav{flex-wrap:wrap}nav button{flex:1 1 20%;white-space:nowrap;font-size:12px}
 #updated{font-size:13px;color:#f3e5cf;text-align:right}.excel{background:#ecd9b6;border-radius:7px;padding:10px 14px;color:#172944;text-decoration:none;font-weight:700}#filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}#filters button{font-size:12px;text-align:left}#coverage{font-size:12px;color:#455c65;margin:6px 0 0}#list .row{text-align:left}#filters button b{float:right}header{min-height:58px}main{height:calc(100dvh - 60px)}@media(max-width:760px){#updated{font-size:10px;max-width:100px}.excel{padding:6px;font-size:12px}aside section{max-height:50dvh;overflow:auto}} #tiles,#pins{position:absolute;inset:0;pointer-events:none}#tiles{z-index:0}#pins{z-index:1}.pin{pointer-events:auto}.controls,#credit,#warn{z-index:2}</style>
 </head><body><header><div class="grow"><small>QATAR SOUTH  /  ROAD OPERATIONS</small><strong>Workorder SLA Monitor</strong></div><span id="updated" role="status">Loading report…</span><a class="excel" href="./Latest.xlsx" download>Download Excel</a></header><main id="main"><aside><section><input id="search" placeholder="Search number, SLA, status or description" aria-label="Search work orders"><nav id="types"></nav><div id="filters"></div><div class="line" id="summary" style="margin-top:14px"><b class="grow" id="count"></b><button id="reset">Reset</button><button id="mobile">List &amp; report</button></div><p id="coverage"></p></section><div id="list"></div><button id="download">Download Excel report</button></aside>
 <div id="map"><canvas id="grid" style="position:absolute;inset:0"></canvas><div id="tiles"></div><div id="pins"></div><div class="controls"><button id="layer">Streets</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit all</button></div><button id="warn" hidden="" onclick="automatic=false;$('tiles').replaceChildren();draw()">Retry map</button><footer id="credit"></footer><div id="popup" hidden=""><article id="card"></article></div></div></main><dialog id="viewer"><button onclick="this.parentNode.close()">Close image ×</button><img alt="Full-size audit evidence"></dialog>
-<script>
+<script src="feed.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),map=$('map'),main=$('main'),pop=$('popup'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const states=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / target issue'],colors=['#c94050','#c87511','#537b9e','#9a4674','#6d7055'];
@@ -124,14 +124,14 @@ map.onpointermove=e=>{let a=touches.get(e.pointerId);if(!a)return;touches.set(e.
 map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>touches.delete(e.pointerId);
 window.addEventListener('online',()=>{$('tiles').replaceChildren();automatic=false;draw()});window.onresize=()=>{if(selected)openRow(selected);else draw()};window.onkeydown=e=>{if(e.key==='Escape'){closeCard();draw()}};
 
-$('download').onclick=()=>location.assign('./Latest.xlsx');
+$('download').onclick=downloadWorkbook;
 function stamp(){
  if(!asof)return;
  const date=new Date(asof),stale=Date.now()-date.getTime()>45*60000;
  $('updated').textContent=(stale?'Last available report · ':'Updated · ')+date.toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' Doha';
 }
 async function refresh(){
- try{const res=await fetch('./latest.json',{cache:'no-store',headers:version?{'If-None-Match':version}:{}});
+ try{const res=await fetch(SLA_FEED+'/api/latest',{cache:'no-store',headers:version?{'If-None-Match':version}:{}});
  if(res.status===304){stamp();return}
  if(!res.ok)throw Error();const data=await res.json();
  rows=data.rows.map(r=>({...r,valid:Number.isFinite(r.lat)&&Number.isFinite(r.lon),s:r.groups[0],desc:r.fields.Description,type:r.fields.Type}));
