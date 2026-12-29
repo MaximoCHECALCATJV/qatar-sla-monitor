@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workorder SLA Monitor · Qatar South</title><link rel="stylesheet" href="dashboard.css"></head><body>
+<header><div class="brand"><span class="mark" aria-hidden="true">▥</span><div><small>QATAR SOUTH / ROAD OPERATIONS</small><strong>Workorder SLA Monitor</strong></div></div><a class="download" href="Latest.xlsx" download>↓ Download Excel</a></header>
+<nav aria-label="Views"><button id="overview" aria-pressed="true">Operations overview</button><button id="mapTab" aria-pressed="false">Workorder map</button></nav>
+<main id="console"><div class="heading"><div><small>OPERATIONS OVERVIEW</small><h1>SLA overview</h1></div><div id="asof" role="status">Loading report…</div></div>
+<div id="metrics" class="metrics"></div>
+<div class="panels"><section><h2>Breaches by work type</h2><p>Distinct workorders with a recorded breach</p><div id="types"></div></section><section><h2>Deadline exposure</h2><p>Effective completion deadline at report time</p><div id="exposure"></div></section><section><h2>FR response watch</h2><p>Open first-response workorders</p><div id="response"></div></section></div>
+<section class="register"><div class="heading"><div><small>WORKORDER REGISTER</small><h2>Workorders requiring attention</h2></div><span id="count"></span></div>
+<div class="filters"><input id="search" type="search" aria-label="Search workorders" placeholder="Search workorder, SLA or description"><select id="group" aria-label="Report category"></select><select id="type" aria-label="Work type"></select><button id="clear">Reset</button></div>
+<div class="scroll"><table><thead><tr><th>Workorder</th><th>Report category</th><th>Type / SLA</th><th>Status</th><th>Effective deadline · Doha</th><th>Description</th></tr></thead><tbody id="body"></tbody></table></div><div class="pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+</main><div id="mapPanel" hidden></div>
+<dialog id="detail"><button class="close" aria-label="Close details">×</button><small>WORKORDER DETAILS</small><h2 id="record"></h2><p id="description"></p><dl id="fields"></dl></dialog>
+<script src="dashboard.js"></script></body></html>

@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qatar South | Workorder SLA Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Segoe UI',Arial,sans-serif;color:#142934;background:#f5f7fa;--teal:#006c65}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid #d5dfe2;border-radius:9px;padding:10px 13px;font-weight:600}button:hover{filter:brightness(.94)}header,nav,.line{display:flex;align-items:center;gap:9px}header{padding:14px 22px;background:#102d39;color:white}header strong{font-size:19px;letter-spacing:-.5px}header small{color:#99dbcf;display:block;letter-spacing:2px;font-weight:700;font-size:10px;margin-bottom:3px}.grow{flex:1}header button{background:#203f4c;border-color:#41606a;color:white}#share{background:#a8f3d8;color:#103934;border:0}main{display:grid;grid-template-columns:350px 1fr;height:calc(100dvh - 70px)}aside{display:flex;flex-direction:column;background:white;min-height:0;box-shadow:2px 0 12px #102d3918;z-index:2}section{padding:18px}input,select{width:100%;padding:10px;border:1px solid #d8e1e4;border-radius:8px}nav{margin:12px 0;gap:5px;padding:4px;background:#eef2f4;border-radius:10px}nav button{flex:1;background:none;border:0;padding:8px 3px;font-size:13px}nav .active{background:white;box-shadow:0 1px 4px #132d3920;color:var(--teal)}#filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}#filters button{font-size:12px;text-align:left;padding:10px 7px;white-space:nowrap}#filters .active{background:#edf9f6;border-color:var(--teal)}i{display:inline-block;background:var(--c);width:10px;height:10px;border-radius:50%;margin-right:6px}b{font-variant-numeric:tabular-nums}#filters b{float:right}#reset,#close{border:0;padding:4px;color:var(--teal);font-size:13px}#list{overflow:auto;flex:1}.row{border:none;border-top:1px solid #e5ebee;border-radius:0;display:block;width:100%;text-align:left;padding:14px 18px;font-weight:400}.row strong{font-size:15px}.row span{float:right;font-size:12px;font-weight:600}.row div{margin:6px 0;line-height:1.4;color:#425460}small{color:#617281}#download{margin:12px;background:var(--teal);color:white;font-size:13px;border:0;line-height:1.5}
+#map{overflow:hidden;position:relative;background:#dfe8eb;touch-action:none;user-select:none;cursor:grab}#map:active{cursor:grabbing}#tiles img,.pin{position:absolute}.pin{background:var(--c);color:white;transform:translate(-50%,-50%);padding:0;border:2px solid white;box-shadow:0 2px 6px #102d3966;border-radius:50%;height:21px;width:21px;font-size:12px}.pin.multi{height:33px;width:33px}.pin:hover{outline:4px solid #fff8;z-index:1}.controls{position:absolute;right:13px;top:13px;display:grid;gap:5px}.controls button{box-shadow:0 1px 6px #1232;font-size:18px}#layer,#fit{font-size:12px}footer,#warn{position:absolute;bottom:0;right:0;padding:3px 6px;font-size:10px;background:#ffffffe6}#warn{bottom:25px;font-size:12px}#popup{position:absolute;transform:translate(-50%,calc(-100% - 17px));width:min(320px,94%);background:white;box-shadow:0 7px 28px #0d253e55;border-radius:15px;cursor:auto;user-select:text;touch-action:pan-y;z-index:3}#popup:after{content:'';position:absolute;left:calc(50% - 10px);border:10px solid transparent;border-top-color:white;top:100%}article{padding:16px;overflow:auto;max-height:calc(var(--h) - 60px)}h2{margin:7px 0;font-size:20px}p{line-height:1.45;margin:8px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:7px;font-size:13px}dt{color:#627480}dd{margin:0;overflow-wrap:anywhere;text-align:right;font-weight:600}a{color:var(--teal)}#photo img{width:100%;border-radius:8px}#mobile{display:none}dialog{border:0;border-radius:14px;max-width:min(440px,95vw);color:inherit}dialog::backdrop{background:#102d3988}dialog button{margin:5px}
+@media(max-width:760px){header{padding:9px;gap:5px}header strong{font-size:15px}header button{padding:9px 7px;font-size:11px}header small{font-size:9px}main{display:flex;flex-direction:column;height:calc(100dvh - 55px)}section{padding:8px}nav{margin:5px 0}nav button{padding:5px}#filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}#filters button{padding:7px}#filters b{margin-left:5px}#map{flex:1}#mobile{display:block;padding:4px 9px;font-size:12px}#list,#download{display:none}main.show aside{height:100%}main.show #list,main.show #download{display:block}main.show #map{display:none}main.detail aside{display:none}#search{padding:7px}.line{gap:5px}#count{font-size:12px}#summary{margin-top:5px!important}.controls button{padding:8px}}
+header{background:#172944;border-bottom:3px solid #caa56d}header small{color:#e0c296}header button{background:#273c59;border-color:#51627a}#share{background:#ead8b9;color:#243247}aside{background:#f8f7f3;border-right:1px solid #d4d5cf}aside section{background:#f1efe8;border-bottom:1px solid #d6d4cb}nav{background:#e3e3db}.row{background:#fbfaf7}.row:hover{background:#f0efe9}#download{background:#243a52}.row strong{font-variant-numeric:tabular-nums}#popup{width:min(410px,94%)}#photo .evidence{display:block;padding:0;border:0;width:100%;background:#eff0ed;cursor:zoom-in}#photo img{display:block;width:100%;max-height:31vh;object-fit:contain}.comment{padding:9px 12px;border-left:3px solid #a08052;background:#f6f1e8;white-space:pre-wrap}#viewer{max-width:96vw;padding:10px}#viewer img{display:block;max-width:90vw;max-height:80dvh;object-fit:contain}@media(max-width:760px){header strong{font-size:13px}header small{letter-spacing:1px;font-size:8px}}
+nav{flex-wrap:wrap}nav button{flex:1 1 20%;white-space:nowrap;font-size:12px}
+#updated{font-size:13px;color:#f3e5cf;text-align:right}.excel{background:#ecd9b6;border-radius:7px;padding:10px 14px;color:#172944;text-decoration:none;font-weight:700}#filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}#filters button{font-size:12px;text-align:left}#coverage{font-size:12px;color:#455c65;margin:6px 0 0}#list .row{text-align:left}#filters button b{float:right}header{min-height:58px}main{height:calc(100dvh - 60px)}@media(max-width:760px){#updated{font-size:10px;max-width:100px}.excel{padding:6px;font-size:12px}aside section{max-height:50dvh;overflow:auto}} #tiles,#pins{position:absolute;inset:0;pointer-events:none}#tiles{z-index:0}#pins{z-index:1}.pin{pointer-events:auto}.controls,#credit,#warn{z-index:2}</style>
+</head><body><header><div class="grow"><small>QATAR SOUTH  /  ROAD OPERATIONS</small><strong>Workorder SLA Monitor</strong></div><span id="updated" role="status">Loading report…</span><a class="excel" href="./Latest.xlsx" download>Download Excel</a></header><main id="main"><aside><section><input id="search" placeholder="Search number, SLA, status or description" aria-label="Search work orders"><nav id="types"></nav><div id="filters"></div><div class="line" id="summary" style="margin-top:14px"><b class="grow" id="count"></b><button id="reset">Reset</button><button id="mobile">List &amp; report</button></div><p id="coverage"></p></section><div id="list"></div><button id="download">Download Excel report</button></aside>
+<div id="map"><canvas id="grid" style="position:absolute;inset:0"></canvas><div id="tiles"></div><div id="pins"></div><div class="controls"><button id="layer">Streets</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit all</button></div><button id="warn" hidden="" onclick="automatic=false;$('tiles').replaceChildren();draw()">Retry map</button><footer id="credit"></footer><div id="popup" hidden=""><article id="card"></article></div></div></main><dialog id="viewer"><button onclick="this.parentNode.close()">Close image ×</button><img alt="Full-size audit evidence"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),map=$('map'),main=$('main'),pop=$('popup'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const states=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / target issue'],colors=['#c94050','#c87511','#537b9e','#9a4674','#6d7055'];
+let rows=[],shown=[],kind='',status=new Set(),asof='',version='',locationSource='';
+let z=10,cx=0,cy=0,sat=true,groups=[],selected=null;
+const world=()=>256*2**z,project=r=>[(+r.lon+180)/360,(1-Math.asinh(Math.tan(+r.lat*Math.PI/180))/Math.PI)/2],W=()=>map.clientWidth,H=()=>map.clientHeight;
+function closeCard(){if(selected&&selected.valid)[cx,cy]=project(selected);selected=null;pop.hidden=true;main.classList.remove('detail')}
+function fit(){closeCard();let pts=shown.filter(r=>r.valid).map(project);if(!pts.length)pts=[project({lat:24.5,lon:50.75}),project({lat:26.16,lon:51.65})];
+let x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),dx=Math.max(...x)-Math.min(...x),dy=Math.max(...y)-Math.min(...y);
+cx=Math.min(...x)+dx/2;cy=Math.min(...y)+dy/2;z=Math.max(6,Math.min(17,Math.floor(Math.log2(Math.min(Math.max(100,W()-95)/dx,Math.max(100,H()-80)/dy)/256))));draw()}
+let automatic=false;
+function grid(left,top,scale){
+ const c=$('grid'),w=c.width=W(),h=c.height=H(),ctx=c.getContext('2d');
+ ctx.fillStyle='#edf3f4';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#c4d5dc';ctx.fillStyle='#597481';ctx.font='12px Segoe UI';
+ const step=[.0001,.0002,.0005,.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10].find(s=>s*scale/360>105);
+ const north=Math.atan(Math.sinh(Math.PI*(1-2*top/scale)))*180/Math.PI;
+ const digits=Math.max(0,Math.ceil(-Math.log10(step)));
+ ctx.beginPath();
+ for(let lon=Math.ceil((left*360/scale-180)/step)*step;;lon+=step){
+  let x=(lon+180)/360*scale-left;if(x>w)break;
+  ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.fillText(lon.toFixed(digits)+'° E',x+5,20)}
+ for(let lat=Math.floor(north/step)*step;lat>-86;lat-=step){
+  let y=project({lon:0,lat})[1]*scale-top;if(y>h)break;
+  ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.fillText(lat.toFixed(digits)+'° N',8,y-6)}
+ ctx.stroke()
+}
+function checkTiles(){
+ const all=[...$('tiles').children],ready=all.filter(t=>t.dataset.state==='ready').length,
+ failed=all.filter(t=>t.dataset.state==='failed').length;
+ if(!all.length)return;
+ if(failed&&ready+failed===all.length&&!automatic&&failed>=all.length/2){
+  automatic=true;sat=!sat;$('tiles').replaceChildren();draw();return}
+ $('warn').hidden=!failed&&!(automatic&&ready);
+ $('warn').textContent=failed?'Missing tiles · Retry map':'Using '+(sat?'satellite':'streets')+' · Retry original';
+ $('warn').onclick=()=>{if(automatic)sat=!sat;automatic=false;$('tiles').replaceChildren();draw()}
+}
+function draw(){
+ if(!W())return;
+ const scale=world(),left=cx*scale-W()/2,top=cy*scale-H()/2,tiles=$('tiles'),keep=new Set();
+ grid(left,top,scale);
+ $('layer').textContent=sat?'Streets':'Satellite';
+ for(let x=Math.floor(left/256);x*256<left+W();x++)for(let y=Math.floor(top/256);y*256<top+H();y++){
+ let id=['t',sat,z,x,y].join('_'),img=$(id);keep.add(id);
+ if(!img){
+ img=new Image(256,256);img.id=id;img.alt='';img.draggable=false;img.hidden=true;
+ const level=z,layer=sat?'World_Imagery':'World_Street_Map';
+ let attempt=0,timer;
+ const request=()=>{
+  const host=attempt?'services.arcgisonline.com':'server.arcgisonline.com';
+  const ticket=++attempt;
+  function finish(ok){
+   if(!img.isConnected||ticket!==attempt||img.dataset.state)return;
+   clearTimeout(timer);
+   if(!ok&&attempt<2){request();return}
+   img.hidden=!ok;img.dataset.state=ok?'ready':'failed';checkTiles()
+  }
+  img.onload=()=>finish(img.naturalWidth===256&&img.naturalHeight===256);
+  img.onerror=()=>finish(false);
+  timer=setTimeout(()=>finish(false),6500);
+  img.src='https://'+host+'/ArcGIS/rest/services/'+layer+'/MapServer/tile/'+level+'/'+y+'/'+x
+ };
+ tiles.append(img);request()}
+ img.style.left=Math.round(x*256-left)+'px';img.style.top=Math.round(y*256-top)+'px'}
+ for(let node of [...tiles.children])if(!keep.has(node.id))node.remove();
+ $('credit').textContent=sat?'Imagery © Esri, Maxar, Earthstar Geographics, GIS User Community':'Map © Esri, HERE, Garmin, OpenStreetMap contributors';
+ checkTiles();
+ groups=[];
+ for(let r of shown.filter(r=>r.valid)){
+ let [a,b]=project(r),x=a*scale-left,y=b*scale-top;
+ let g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<(z>=18?19:29));
+ if(g)g.items.push(r);else groups.push({x,y,items:[r]})}
+ $('pins').innerHTML=groups.map(({x,y,items},i)=>{
+ let set=new Set(items.map(r=>r.s)),m=items.length>1,color=set.size===1?colors[items[0].s]:'#143b50';
+ return '<button class="pin '+(m?'multi':'')+'" style="left:'+x+'px;top:'+y+'px;--c:'+color+'" aria-label="'+esc(items.map(r=>r.id).join(', '))+'" onclick="choose('+i+')">'+(m?items.length:'')+'</button>'}).join('')}
+function choose(i){let a=groups[i].items;
+ if(z<18&&a.some(r=>+r.lat!==+a[0].lat||+r.lon!==+a[0].lon)){closeCard();[cx,cy]=project(a[0]);z=Math.min(18,z+3);draw();return}openRow(a[0],a)}
+
+function openRow(r,a=[r]){
+ main.classList.remove('show');main.classList.add('detail');selected=r;
+ const fields=Object.entries(r.fields).filter(([k,v])=>v&&k!=='Description'&&k!=='Work order');
+ $('card').innerHTML='<div class=line><b class=grow>'+esc(r.groups.map(i=>states[i]).join(' · '))+'</b><button id=close aria-label="Close">×</button></div>'+
+ (a.length>1?'<select id=near>'+a.map((v,i)=>'<option value="'+i+'">'+esc(v.id)+'</option>').join('')+'</select>':'')+
+ '<h2>WO '+esc(r.id)+'</h2><p>'+esc(r.desc)+'</p><dl>'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+
+ (r.valid?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.lat+','+r.lon)+'">Open in Google Maps</a>':'Location unavailable');
+ if($('near')){$('near').value=String(a.indexOf(r));$('near').onchange=e=>openRow(a[+e.target.value],a)}
+ $('close').onclick=()=>{closeCard();draw()};pop.hidden=false;$('card').scrollTop=0;
+ if(r.valid){z=17;[cx,cy]=project(r)}
+ map.style.setProperty('--h',H()+'px');pop.style.left=W()/2+'px';pop.style.top=Math.min(H()-8,(H()+pop.offsetHeight)/2)+'px';draw();
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const base=rows.filter(r=>(!kind||r.type===kind)&&[r.id,r.desc,r.type,r.fields.SLA,r.fields.Status].join(' ').toLowerCase().includes(q));
+ shown=base.filter(r=>!status.size||r.groups.some(v=>status.has(v)));
+ const types=['',...new Set(rows.map(r=>r.type).filter(Boolean).sort())];
+ $('types').replaceChildren(...types.map(k=>{let b=document.createElement('button');b.textContent=k||'All types';b.className=k===kind?'active':'';b.onclick=()=>{kind=k;render()};return b}));
+ $('filters').innerHTML=states.map((s,i)=>'<button class="'+(status.has(i)?'active':'')+'" onclick="toggle('+i+')"><i style="--c:'+colors[i]+'"></i>'+s+' <b>'+base.filter(r=>r.groups.includes(i)).length+'</b></button>').join('');
+ $('count').textContent=shown.length+' / '+rows.length+' workorders';
+ const mapped=shown.filter(r=>r.valid).length;
+ $('coverage').textContent=mapped+' mapped · '+(shown.length-mapped)+' without verified coordinates';
+ $('coverage').title=locationSource;
+ $('list').innerHTML=shown.map((r,i)=>'<button class=row onclick="openRow(shown['+i+'])"><span><i style="--c:'+colors[r.s]+'"></i>'+esc(r.groups.map(g=>states[g]).join(' · '))+'</span><strong>'+esc(r.id)+'</strong><div>'+esc(r.desc)+'</div><small>'+esc([r.type,r.fields.Status,r.fields.SLA,r.fields['Effective deadline']].filter(Boolean).join(' · '))+'</small></button>').join('')||'<section>No matching workorders.</section>';fit()
+}
+function toggle(i){if(status.has(i))status.delete(i);else status.add(i);render()}
+function reset(){kind='';status.clear();$('search').value='';render()}
+$('reset').onclick=reset;$('search').oninput=render;$('mobile').onclick=()=>{let on=main.classList.toggle('show');$('mobile').textContent=on?'Map':'List & report';if(!on)fit()};
+function zoom(d,x=W()/2,y=H()/2){closeCard();let old=world();z=Math.max(6,Math.min(18,z+d));cx+=(x-W()/2)*(1/old-1/world());cy+=(y-H()/2)*(1/old-1/world());draw()}
+$('plus').onclick=()=>zoom(1);$('minus').onclick=()=>zoom(-1);$('fit').onclick=fit;$('layer').onclick=()=>{automatic=false;sat=!sat;$('layer').textContent=sat?'Streets':'Satellite';draw()};
+map.onwheel=e=>{if(pop.contains(e.target))return;e.preventDefault();let b=map.getBoundingClientRect();zoom(-Math.sign(e.deltaY),e.clientX-b.left,e.clientY-b.top)};
+let touches=new Map(),dist=()=>{let [a,b]=touches.values();return Math.hypot(a[0]-b[0],a[1]-b[1])},gap;
+map.onpointerdown=e=>{if(e.target.closest('button,#popup'))return;closeCard();draw();map.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2)gap=dist()};
+map.onpointermove=e=>{let a=touches.get(e.pointerId);if(!a)return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){let ratio=dist()/gap;if(ratio>1.45||ratio<.69){zoom(ratio>1?1:-1);gap=dist()}return}cx-=(e.clientX-a[0])/world();cy-=(e.clientY-a[1])/world();draw()};
+map.onlostpointercapture=map.onpointerup=map.onpointercancel=e=>touches.delete(e.pointerId);
+window.addEventListener('online',()=>{$('tiles').replaceChildren();automatic=false;draw()});window.onresize=()=>{if(selected)openRow(selected);else draw()};window.onkeydown=e=>{if(e.key==='Escape'){closeCard();draw()}};
+
+$('download').onclick=()=>location.assign('./Latest.xlsx');
+function stamp(){
+ if(!asof)return;
+ const date=new Date(asof),stale=Date.now()-date.getTime()>45*60000;
+ $('updated').textContent=(stale?'Last available report · ':'Updated · ')+date.toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' Doha';
+}
+async function refresh(){
+ try{const res=await fetch('./latest.json',{cache:'no-store',headers:version?{'If-None-Match':version}:{}});
+ if(res.status===304){stamp();return}
+ if(!res.ok)throw Error();const data=await res.json();
+ rows=data.rows.map(r=>({...r,valid:Number.isFinite(r.lat)&&Number.isFinite(r.lon),s:r.groups[0],desc:r.fields.Description,type:r.fields.Type}));
+ version=res.headers.get('etag');asof=data.asof;locationSource=data.locationSource;stamp();render()
+ }catch{$('updated').textContent=asof?'Refresh unavailable · showing '+asof.slice(0,16).replace('T',' '):'Waiting for published report'}
+}
+fit();refresh();setInterval(refresh,60000);
+</script></body></html>
