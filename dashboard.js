@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const names=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / missing target'];
-const colors=['#ff8b8f','#f6c276','#91b8ff','#e69cca','#adadc9'];
+const colors=['#a6423e','#93600d','#36558a','#81517a','#54677b'];
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let rows=[],asof='',page=0,etag='';
 const size=25,months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -17,14 +17,14 @@ function bars(id,pairs,color){
 function summary(){
  const count=i=>rows.filter(r=>r.groups.includes(i)).length;
  const breached=rows.filter(r=>r.groups.includes(0)||r.groups.includes(3));
- const metrics=[['Unique workorders',rows.length,'','#7bdddb'],['Breached',count(0),'0',colors[0]],['Due within 3 hours',count(1),'1',colors[1]],['FR response overdue',count(3),'3',colors[3]],['Approval / target issues',count(4),'4',colors[4]]];
+ const metrics=[['Breached',count(0),'0',colors[0]],['Due within 3 hours',count(1),'1',colors[1]],['FR response overdue',count(3),'3',colors[3]],['Approval / target issues',count(4),'4',colors[4]]];
  $('metrics').innerHTML=metrics.map(([label,n,g,c])=>'<button data-group="'+g+'" style="--accent:'+c+'"><span>'+label+'</span><b>'+n+'</b></button>').join('');
  const byType=new Map();
  for(const r of breached){const t=r.fields.Type||'Unspecified';byType.set(t,(byType.get(t)||0)+1)}
- bars('types',[...byType].sort((a,b)=>b[1]-a[1]),colors[0]);
+ bars('types',[...byType].sort((a,b)=>b[1]-a[1]),'#516f90');
  const bins=[0,0,0,0,0];
  for(const row of rows){const h=(deadline(row)-Date.parse(asof))/3600000;bins[!Number.isFinite(h)?4:h < -24?0:h<0?1:h<=3?2:3]++}
- bars('exposure',['Overdue >24h','Overdue ≤24h','Due in 0–3h','Beyond 3h','No deadline'].map((s,i)=>[s,bins[i]]),'#7bdddb');
+ bars('exposure',['Overdue >24h','Overdue ≤24h','Due in 0–3h','Beyond 3h','No deadline'].map((s,i)=>[s,bins[i]]),'#49799b');
  const late=rows.filter(r=>r.fields.Type==='FR'&&/actual start after response deadline/i.test(r.fields['Breach reason']||'')).length;
  $('response').innerHTML=[['Awaiting actual start',count(2)],['Overdue with no start',count(3)],['Recorded late start',late]].map(([k,n])=>'<div class="summary"><span>'+k+'</span><b>'+n+'</b></div>').join('');
  options('group',names.map((n,i)=>[String(i),n]),'All report categories');
@@ -34,7 +34,7 @@ function register(){
  const q=$('search').value.trim().toLowerCase(),g=$('group').value,t=$('type').value;
  const filtered=rows.filter(r=>(g===''||r.groups.includes(+g))&&(!t||t===r.fields.Type)&&[r.id,r.fields.Description,r.fields.SLA,r.fields.Status].join(' ').toLowerCase().includes(q));
  const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.max(0,Math.min(pages-1,page));
- $('count').textContent=filtered.length+' of '+rows.length+' workorders';
+ $('count').textContent=(g||t||q)?filtered.length+' matching work orders':'';
  $('body').innerHTML=filtered.slice(page*size,(page+1)*size).map(r=>'<tr><td><button data-id="'+escapeHtml(r.id)+'">'+escapeHtml(r.id)+'</button></td><td>'+r.groups.map(i=>'<span class="chip" style="--accent:'+colors[i]+'">'+escapeHtml(names[i])+'</span>').join('')+'</td>'+[ [r.fields.Type,r.fields.SLA].filter(Boolean).join(' / '),r.fields.Status,r.fields['Effective deadline'],r.fields.Description].map(v=>'<td>'+escapeHtml(v||'—')+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">No matching workorders.</td></tr>';
  $('page').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=page===0;$('next').disabled=page===pages-1;
 }
