@@ -40,7 +40,7 @@ function register(){
 }
 function selectMap(show){
  $('console').hidden=show;$('mapPanel').hidden=!show;$('mapTab').setAttribute('aria-pressed',String(show));$('overview').setAttribute('aria-pressed',String(!show));
- if(show&&!$('mapPanel').firstChild){const f=document.createElement('iframe');f.title='Qatar workorder locations';f.src='map.html';$('mapPanel').append(f)}
+ if(show&&!$('mapPanel').firstChild){const f=document.createElement('iframe');f.title='Qatar workorder locations';f.src='map.html?v=map-layout-2';$('mapPanel').append(f)}
 }
 $('mapTab').onclick=()=>selectMap(true);$('overview').onclick=()=>selectMap(false);
 $('metrics').onclick=e=>{const b=e.target.closest('button');if(b){$('group').value=b.dataset.group;page=0;register()}};
