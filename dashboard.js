@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const names=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / missing target'];
-const colors=['#a6423e','#93600d','#36558a','#81517a','#54677b'];
+const names=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / missing target','Missing target finish'];
+const colors=['#a6423e','#93600d','#36558a','#81517a','#54677b','#764b39'];
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let rows=[],asof='',page=0,etag='';
 const size=25,months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -17,7 +17,7 @@ function bars(id,pairs,color){
 function summary(){
  const count=i=>rows.filter(r=>r.groups.includes(i)).length;
  const breached=rows.filter(r=>r.groups.includes(0)||r.groups.includes(3));
- const metrics=[['Breached',count(0),'0',colors[0]],['Due within 3 hours',count(1),'1',colors[1]],['FR response overdue',count(3),'3',colors[3]],['Approval / target issues',count(4),'4',colors[4]]];
+ const metrics=[['Breached',count(0),'0',colors[0]],['Due within 3 hours',count(1),'1',colors[1]],['FR response overdue',count(3),'3',colors[3]],['Approval / target issues',count(4),'4',colors[4]],['Missing target finish',count(5),'5',colors[5]]];
  $('metrics').innerHTML=metrics.map(([label,n,g,c])=>'<button data-group="'+g+'" style="--accent:'+c+'"><span>'+label+'</span><b>'+n+'</b></button>').join('');
  const byType=new Map();
  for(const r of breached){const t=r.fields.Type||'Unspecified';byType.set(t,(byType.get(t)||0)+1)}
@@ -68,7 +68,7 @@ function register(){
 }
 function selectMap(show){
  $('console').hidden=show;$('mapPanel').hidden=!show;$('mapTab').setAttribute('aria-pressed',String(show));$('overview').setAttribute('aria-pressed',String(!show));
- if(show&&!$('mapPanel').firstChild){const f=document.createElement('iframe');f.title='Qatar workorder locations';f.src='map.html?v=map-layout-2';$('mapPanel').append(f)}
+ if(show&&!$('mapPanel').firstChild){const f=document.createElement('iframe');f.title='Qatar workorder locations';f.src='map.html?v=target-finish';$('mapPanel').append(f)}
 }
 $('mapTab').onclick=()=>selectMap(true);$('overview').onclick=()=>selectMap(false);
 $('metrics').onclick=e=>{const b=e.target.closest('button');if(b){$('group').value=b.dataset.group;page=0;register()}};
@@ -84,6 +84,6 @@ $('detail').querySelector('button').onclick=()=>$('detail').close();
 function stamp(){const dt=new Date(asof);$('asof').textContent=(Date.now()-dt>45*60000?'Last available report · ':'Report updated · ')+dt.toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' Doha'}
 async function refresh(){try{const res=await fetch(SLA_FEED+'/api/latest',{cache:'no-store',headers:etag?{'If-None-Match':etag}:{}});
  if(res.status===304){stamp();return}if(!res.ok)throw Error();
- const d=await res.json();rows=d.rows;asof=d.asof;etag=res.headers.get('etag');summary();register();stamp();
+ const d=await res.json();rows=reportRows(d.rows);asof=d.asof;etag=res.headers.get('etag');summary();register();stamp();
  }catch{$('asof').textContent=asof?'Refresh unavailable · showing report from '+asof:'Report unavailable'}}
 refresh();setInterval(refresh,60000);

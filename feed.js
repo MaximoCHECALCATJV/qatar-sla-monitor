@@ -1,4 +1,11 @@
 const SLA_FEED='https://qatar-south-wo-sla.zaid718461.chatgpt.site';
+function reportRows(rows){
+ return rows.map(row=>{
+  const target=row.fields['WO target completion'];
+  if(target===undefined || String(target??'').trim() || row.groups.includes(5))return row;
+  return {...row,groups:[...row.groups,5]};
+ });
+}
 async function downloadWorkbook(event){
  if(event)event.preventDefault();
  try{

@@ -8,10 +8,10 @@ nav{flex-wrap:wrap}nav button{flex:1 1 20%;white-space:nowrap;font-size:12px}
 #updated{font-size:13px;color:#f3e5cf;text-align:right}.excel{background:#ecd9b6;border-radius:7px;padding:10px 14px;color:#172944;text-decoration:none;font-weight:700}#filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}#filters button{font-size:12px;text-align:left}#coverage{font-size:12px;color:#455c65;margin:6px 0 0}#list .row{text-align:left}#filters button b{float:right}header{min-height:58px}main{height:calc(100dvh - 60px)}@media(max-width:760px){#updated{font-size:10px;max-width:100px}.excel{padding:6px;font-size:12px}aside section{max-height:50dvh;overflow:auto}} #tiles,#pins{position:absolute;inset:0;pointer-events:none}#tiles{z-index:0}#pins{z-index:1}.pin{pointer-events:auto}.controls,#credit,#warn{z-index:2}header{background:#263e80;border:0}header small{color:#dae4f6}aside,aside section,#filters button,.row,nav{background:#fff}aside section,.row{border-color:#dbe2e9}button,select,input{border-radius:4px}nav .active,#filters .active{background:#263e80;color:white}main#main{height:100dvh}#updated{font-size:12px;color:#526477;text-align:left;max-width:none;margin:4px 0 0}</style>
 </head><body><main id="main"><aside><section><input id="search" placeholder="Search number, SLA, status or description" aria-label="Search work orders"><nav id="types"></nav><div id="filters"></div><div class="line" id="summary" style="margin-top:14px"><b class="grow" id="count"></b><button id="reset">Reset</button><button id="mobile">Work order list</button></div><p id="coverage"></p><p id="updated" role="status">Loading report…</p></section><div id="list"></div></aside>
 <div id="map"><canvas id="grid" style="position:absolute;inset:0"></canvas><div id="tiles"></div><div id="pins"></div><div class="controls"><button id="layer">Streets</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit all</button></div><button id="warn" hidden="" onclick="automatic=false;$('tiles').replaceChildren();draw()">Retry map</button><footer id="credit"></footer><div id="popup" hidden=""><article id="card"></article></div></div></main><dialog id="viewer"><button onclick="this.parentNode.close()">Close image ×</button><img alt="Full-size audit evidence"></dialog>
-<script src="feed.js"></script><script>
+<script src="feed.js?v=target-finish"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),map=$('map'),main=$('main'),pop=$('popup'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const states=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / target issue'],colors=['#c94050','#c87511','#537b9e','#9a4674','#6d7055'];
+const states=['Breached','Due within 3h','Awaiting FR response','FR response overdue','Approval / target issue','Missing target finish'],colors=['#c94050','#c87511','#537b9e','#9a4674','#6d7055','#764b39'];
 let rows=[],shown=[],kind='',status=new Set(),asof='',version='',locationSource='';
 let z=10,cx=0,cy=0,sat=true,groups=[],selected=null;
 const world=()=>256*2**z,project=r=>[(+r.lon+180)/360,(1-Math.asinh(Math.tan(+r.lat*Math.PI/180))/Math.PI)/2],W=()=>map.clientWidth,H=()=>map.clientHeight;
@@ -134,7 +134,7 @@ async function refresh(){
  try{const res=await fetch(SLA_FEED+'/api/latest',{cache:'no-store',headers:version?{'If-None-Match':version}:{}});
  if(res.status===304){stamp();return}
  if(!res.ok)throw Error();const data=await res.json();
- rows=data.rows.map(r=>({...r,valid:Number.isFinite(r.lat)&&Number.isFinite(r.lon),s:r.groups[0],desc:r.fields.Description,type:r.fields.Type}));
+ rows=reportRows(data.rows).map(r=>({...r,valid:Number.isFinite(r.lat)&&Number.isFinite(r.lon),s:r.groups[0],desc:r.fields.Description,type:r.fields.Type}));
  version=res.headers.get('etag');asof=data.asof;locationSource=data.locationSource;stamp();render()
  }catch{$('updated').textContent=asof?'Refresh unavailable · showing '+asof.slice(0,16).replace('T',' '):'Waiting for published report'}
 }
