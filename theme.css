@@ -1,0 +1,34 @@
+#appearance{width:auto;margin-left:auto;font-size:13px;align-self:center}
+:root[data-theme=dark]{
+ color-scheme:dark;--ink:#e3eaf3;--muted:#afbdcc;--line:#384858;--paper:#18232f;
+ --action:#83ccff;--base:#101923;--raised:#233345;--control:#14202d;--edge:#526579;
+ --heading:#c3d9ff
+}
+[data-theme=dark] body{background:var(--base);color:var(--ink);--teal:#89dacf}
+[data-theme=dark] :is(header,nav,section,aside,aside section,.metrics,dialog,#popup,#filters button,.row){background:var(--paper);border-color:var(--line);color:var(--ink)}
+[data-theme=dark] .identity{background:#fff;border-radius:3px;padding:2px 9px}
+[data-theme=dark] .mast{background:#203762}
+[data-theme=dark] :is(h2,nav [aria-pressed=true]){color:var(--heading)}
+[data-theme=dark] :is(button,input,select){background:var(--control);border-color:var(--edge);color:var(--ink)}
+[data-theme=dark] input::placeholder{color:var(--muted)}
+[data-theme=dark] nav button,[data-theme=dark] td button{background:transparent}
+[data-theme=dark] td button{color:var(--action)}
+[data-theme=dark] :is(th,.register th:first-child,#columnFilters td){background:var(--raised);color:var(--ink)}
+[data-theme=dark] :is(th,td,.summary){border-bottom-color:var(--line)}
+[data-theme=dark] .register td:first-child{background:var(--paper)}
+[data-theme=dark] :is(tbody tr:hover,tbody tr:hover td:first-child,.metrics button:hover,.row:hover){background:var(--raised)}
+[data-theme=dark] #columnFilters input:not(:placeholder-shown){background:#193a4f}
+[data-theme=dark] .metrics b,[data-theme=dark] .chip{color:color-mix(in srgb,var(--accent) 45%,white)}
+[data-theme=dark] .barrow i{background:#2a3948}
+[data-theme=dark] .barrow em{background:#87b9d8}
+[data-theme=dark] :is(nav .active,#filters .active){background:#29486b;color:#fff;border-color:#8cc4ef}
+[data-theme=dark] :is(.row div,small,dt,#coverage,#updated){color:var(--muted)}
+[data-theme=dark] :is(#credit,#warn,#photo .evidence,.comment){background:var(--raised);color:var(--ink)}
+[data-theme=dark] #popup:after{border-top-color:var(--paper)}
+[data-theme=dark] .pin{background:var(--c);color:white;border-color:white}
+[data-theme=dark] #map{background:var(--base)}
+[data-theme=dark] #grid{filter:invert(.9) hue-rotate(175deg)}
+[data-theme=dark] .street-layer #tiles{filter:invert(.92) hue-rotate(180deg) saturate(.72)}
+[data-theme=dark] :focus-visible{outline:3px solid var(--action);outline-offset:2px}
+@media(max-width:650px){[data-theme=dark] .metrics button{border-color:var(--line)!important}nav[aria-label=Views]{gap:12px;flex-wrap:wrap}#appearance{max-width:100%;margin-block:4px}}
+
