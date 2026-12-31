@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work Order SLA Monitor | CHEC–ALCAT JV</title><link rel="stylesheet" href="dashboard.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work Order SLA Monitor | CHEC–ALCAT JV</title><link rel="stylesheet" href="dashboard.css?v=register-filters"></head><body>
 <header><div class="identity"><img src="brand/CHEC.png" alt="China Harbour Engineering Company"><img src="brand/ALCAT.jpg" alt="ALCAT"></div><span class="company">CHEC–ALCAT JV</span></header>
 <div class="mast"><div><span>Qatar South / Road Operations</span><h1>Work Order SLA Monitor</h1></div><a class="download" href="Latest.xlsx" download>Download Excel</a></div>
 <nav aria-label="Views"><button id="overview" aria-pressed="true">Operations overview</button><button id="mapTab" aria-pressed="false">Work order map</button></nav>
@@ -6,8 +6,8 @@
 <div id="metrics" class="metrics"></div>
 <div class="panels"><section><h2>Breaches by work type</h2><p>Work orders with a recorded breach</p><div id="types"></div></section><section><h2>Completion deadlines</h2><p>Time remaining at report issue</p><div id="exposure"></div></section><section><h2>FR response status</h2><p>Open first-response work orders</p><div id="response"></div></section></div>
 <section class="register"><div class="heading"><div><h2>Work order register</h2></div><span id="count"></span></div>
-<div class="filters"><input id="search" type="search" aria-label="Search workorders" placeholder="Search by work order, SLA or description"><select id="group" aria-label="Report category"></select><select id="type" aria-label="Work type"></select><button id="clear">Reset</button></div>
-<div class="scroll"><table><thead><tr><th>Work order</th><th>Report category</th><th>Type / SLA</th><th>Status</th><th>Effective deadline · Doha</th><th>Description</th></tr></thead><tbody id="body"></tbody></table></div><div class="pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<div class="filters"><input id="search" type="search" aria-label="Search all columns" placeholder="Search all columns"><select id="group" aria-label="Report category"></select><select id="type" aria-label="Work type"></select><button id="clear">Reset</button></div>
+<p class="filterHint">Combine column filters to narrow the register. Use | for alternatives within a column, or — for blank values.</p><div class="scroll"><table><thead><tr><th>Work order</th><th>Report category</th><th>Type / SLA</th><th>Status</th><th>Effective target start</th><th>Effective deadline</th><th>Asset type</th><th>Crew lead</th><th>Scheduler</th><th>Latitude</th><th>Longitude</th><th>Description</th></tr><tr id="columnFilters"></tr></thead><tbody id="body"></tbody></table></div><div class="pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
 </main><div id="mapPanel" hidden></div>
 <dialog id="detail"><button class="close" aria-label="Close details">×</button><small>WORK ORDER DETAILS</small><h2 id="record"></h2><p id="description"></p><dl id="fields"></dl></dialog>
-<script src="feed.js"></script><script src="dashboard.js?v=map-layout-2"></script></body></html>
+<script src="feed.js"></script><script src="dashboard.js?v=register-filters"></script></body></html>

@@ -30,12 +30,40 @@ function summary(){
  options('group',names.map((n,i)=>[String(i),n]),'All report categories');
  options('type',[...new Set(rows.map(r=>r.fields.Type).filter(Boolean))].sort().map(n=>[n,n]),'All work types');
 }
+function effectiveStart(fields){
+ const value = (['FR','IN'].includes(fields.Type) && fields['SR reported']) || fields['Target start'] || '';
+ // Maximo exports target start as a Doha-local month-name timestamp.
+ const m=/^([A-Za-z]{3}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d{2})(?::\d{2})? (AM|PM)$/i.exec(value);
+ if(!m)return value;
+ const hour=Number(m[4])%12+(m[6].toUpperCase()==='PM'?12:0);
+ return m[2].padStart(2,'0')+' '+m[1]+' '+m[3]+' '+String(hour).padStart(2,'0')+':'+m[5];
+}
+function registerValues(r){
+ const f=r.fields;
+ return [r.id,r.groups.map(i=>names[i]).join(' · '),[f.Type,f.SLA].filter(Boolean).join(' / '),
+  f.Status,effectiveStart(f),f['Effective deadline'],f['Asset type'],f['Crew lead'],f.Scheduler,r.lat,r.lon,f.Description
+ ].map(v=>String(v??'').trim()||'—');
+}
+const columnInputs=Array.from(document.querySelectorAll('.register thead tr:first-child th'),header=>{
+ const cell=document.createElement('td'),input=document.createElement('input');
+ input.type='search';input.placeholder='Filter…';input.setAttribute('aria-label','Filter '+header.textContent);
+ input.oninput=()=>{page=0;register()};
+ cell.append(input);$('columnFilters').append(cell);return input;
+});
 function register(){
  const q=$('search').value.trim().toLowerCase(),g=$('group').value,t=$('type').value;
- const filtered=rows.filter(r=>(g===''||r.groups.includes(+g))&&(!t||t===r.fields.Type)&&[r.id,r.fields.Description,r.fields.SLA,r.fields.Status].join(' ').toLowerCase().includes(q));
+ const terms=columnInputs.map(input=>input.value.toLowerCase().split('|').map(v=>v.trim()).filter(Boolean));
+ const filtered=[];
+ for(const r of rows){
+  if((g!==''&&!r.groups.includes(+g))||(t&&r.fields.Type!==t))continue;
+  const values=registerValues(r), lower=values.map(v=>v.toLowerCase());
+  if(q&&!lower.some(v=>v.includes(q)))continue;
+  if(terms.some((alternatives,i)=>alternatives.length&&!alternatives.some(v=>lower[i].includes(v))))continue;
+  filtered.push({r,values});
+ }
  const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.max(0,Math.min(pages-1,page));
- $('count').textContent=(g||t||q)?filtered.length+' matching work orders':'';
- $('body').innerHTML=filtered.slice(page*size,(page+1)*size).map(r=>'<tr><td><button data-id="'+escapeHtml(r.id)+'">'+escapeHtml(r.id)+'</button></td><td>'+r.groups.map(i=>'<span class="chip" style="--accent:'+colors[i]+'">'+escapeHtml(names[i])+'</span>').join('')+'</td>'+[ [r.fields.Type,r.fields.SLA].filter(Boolean).join(' / '),r.fields.Status,r.fields['Effective deadline'],r.fields.Description].map(v=>'<td>'+escapeHtml(v||'—')+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">No matching workorders.</td></tr>';
+ $('count').textContent=(g||t||q||terms.some(a=>a.length))?filtered.length+' matching work orders':'';
+ $('body').innerHTML=filtered.slice(page*size,(page+1)*size).map(({r,values})=>'<tr><td><button data-id="'+escapeHtml(r.id)+'">'+escapeHtml(r.id)+'</button></td><td>'+r.groups.map(i=>'<span class="chip" style="--accent:'+colors[i]+'">'+escapeHtml(names[i])+'</span>').join('')+'</td>'+values.slice(2).map(v=>'<td>'+escapeHtml(v||'—')+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="12">No matching workorders.</td></tr>';
  $('page').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=page===0;$('next').disabled=page===pages-1;
 }
 function selectMap(show){
@@ -45,7 +73,7 @@ function selectMap(show){
 $('mapTab').onclick=()=>selectMap(true);$('overview').onclick=()=>selectMap(false);
 $('metrics').onclick=e=>{const b=e.target.closest('button');if(b){$('group').value=b.dataset.group;page=0;register()}};
 for(const id of ['search','group','type'])$(id).oninput=()=>{page=0;register()};
-$('clear').onclick=()=>{for(const id of ['search','group','type'])$(id).value='';page=0;register()};
+$('clear').onclick=()=>{for(const id of ['search','group','type'])$(id).value='';for(const input of columnInputs)input.value='';page=0;register()};
 $('next').onclick=()=>{page++;register()};$('prev').onclick=()=>{page--;register()};
 $('body').onclick=e=>{const id=e.target.closest('button')?.dataset.id,r=rows.find(r=>r.id===id);if(!r)return;
  $('record').textContent='WO '+r.id;$('description').textContent=r.fields.Description;
